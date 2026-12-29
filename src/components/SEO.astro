@@ -48,6 +48,9 @@ const person = {
   jobTitle: SITE.jobTitle,
   url: homeURL,
   sameAs: SITE.sameAs,
+  worksFor: { '@type': 'Organization', name: 'CI&T', url: 'https://ciandt.com' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Centro Universitário UniMetrocamp' },
+  knowsAbout: ['Java', 'Spring Boot', 'Spring WebFlux', 'JVM tuning', 'Kubernetes', 'AWS', 'Angular'],
 };
 
 const graph: Record<string, unknown>[] = [

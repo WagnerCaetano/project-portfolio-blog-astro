@@ -139,7 +139,7 @@ portfolio-blog-astro/
   - `date` (Date, required)
   - `updatedDate` (Date, optional)
   - `tags` (array of strings, optional)
-  - `githubRepo` (string, optional)
+  - `repo` (string, optional): name of a public GitHub repository; links post and project both ways
   - `coverImage` (string, optional)
   - `published` (boolean, defaults to true)
 
@@ -150,6 +150,12 @@ portfolio-blog-astro/
 - Automatic heading IDs for anchor links
 - Responsive typography with prose styling
 - No comments section (as requested)
+
+### Projects Page
+- `/projects` renders public repositories fetched at build time by `src/lib/github.ts`
+- Sections, hidden repositories and text overrides live in `src/config/projects.ts`
+- Must never use an endpoint or token that can return private repositories
+- Planned, not built: in-browser previews for web projects, games, extensions and Android apps
 
 ### Blog Pages
 - **Listing Page** (`/blog`): Grid of all published posts

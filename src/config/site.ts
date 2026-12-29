@@ -3,7 +3,7 @@ export const SITE = {
   title: 'Wagner Caetano - Senior Software Engineer',
   jobTitle: 'Senior Software Engineer',
   description:
-    'Senior Software Engineer specializing in scalable backends, cloud architecture, and sharing practical engineering knowledge through technical writing.',
+    'Senior Software Engineer at CI&T focused on Java backends, high-traffic BFFs and performance. Portfolio, open source projects, studies and technical blog.',
   locale: 'en_US',
   defaultImage: '/og-image.jpg',
   defaultImageAlt: 'Wagner Caetano, Senior Software Engineer: portfolio and technical blog',

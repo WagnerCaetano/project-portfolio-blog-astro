@@ -1,6 +1,7 @@
 ---
 import BlogLayout from '../../layouts/BlogLayout.astro';
 import { getCollection } from 'astro:content';
+import { getPostRepo } from '../../lib/github';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
@@ -14,6 +15,7 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await post.render();
+const repo = await getPostRepo(post.data.repo);
 ---
 
 <BlogLayout
@@ -24,7 +26,7 @@ const { Content } = await post.render();
   publishDate={post.data.date}
   updatedDate={post.data.updatedDate}
   tags={post.data.tags}
-  githubRepo={post.data.githubRepo}
+  githubRepo={repo?.url}
 >
   <Content />
 </BlogLayout>

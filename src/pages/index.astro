@@ -1,13 +1,12 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { SITE } from '../config/site';
+import { SITE, withBase } from '../config/site';
 
-// Placeholder data - customize as needed
 const skills = {
-  languages: ['Java', 'Javascript', 'TypeScript', 'Go', 'Python'],
-  frameworks: ['Spring', 'Webflux', 'Angular', 'Astro', 'React'],
+  languages: ['Java', 'JavaScript', 'TypeScript', 'Go', 'Python'],
+  frameworks: ['Spring Boot', 'Spring WebFlux', 'Angular', 'NgRx', 'RxJS', 'Astro', 'React'],
   databases: ['MongoDB', 'Redis', 'MySQL'],
-  tools: ['Git', 'Docker', 'Kubernetes', 'AWS', 'CI/CD'],
+  tools: ['Git', 'Docker', 'Kubernetes', 'AWS', 'CI/CD', 'Datadog', 'Splunk', 'Grafana', 'Claude Code'],
 };
 
 const workExperience = [
@@ -15,44 +14,51 @@ const workExperience = [
     company: 'CI&T',
     role: 'Senior Software Engineer',
     period: 'Mar 2024 - Present',
-    description: 'Working for a major bank client, developing a BFF for a high-traffic marketing platform.',
+    description:
+      'Backend development for a major bank, on the high-traffic BFF and microservices behind its marketing platform.',
     achievements: [
-      'Migrate servlet java application to webflux reducing response time by 400ms.',
-      'Apply JVM tuning for a BFF to increase throughput and reduce latency.',
-      'Help coordinate tasks and mentor junior developers, fostering a collaborative and high-performing team environment.',
+      'Migrated a servlet-based Java application to Spring WebFlux, reducing response time by 400 ms.',
+      'Tuned the JVM and garbage collector of a BFF to raise throughput, lower latency and use resources better.',
+      'Built complete application flows across multiple services and APIs with Java, Spring Boot and WebFlux.',
+      'Integrated applications with Kubernetes and distributed infrastructure components.',
+      'Investigate production behavior with Datadog logs and metrics and Splunk queries.',
+      'Coordinate tasks and mentor junior developers.',
     ],
   },
   {
     company: 'CI&T',
     role: 'Software Engineer',
     period: 'Jul 2021 - Feb 2024',
-    description: 'Working for a major bank client, developing an APP webview and BFF to handle customers data and registry.',
+    description:
+      'Full-stack development for a major bank, on an app webview and the BFF that handles customer registration data.',
     achievements: [
-      'Implement cloud migration strategy for a legacy spring application, successfully transitioning to AWS EKS architecture.',
-      'Examine the integrations between APIs, such as the potential impact of modifying one part of the flow on the BFF.',
-      'Migrate legacy spring application using internal framework to a modern internal framework.',
+      'Migrated legacy Spring applications to AWS EKS and to a modern internal framework.',
+      'Built complete flows integrating multiple services and APIs, with Angular on the front end and Java on the back end.',
+      'Managed front-end state and reactive flows with NgRx and RxJS.',
+      'Worked on CI/CD pipelines and monitored applications with Grafana dashboards and queries.',
+      'Analyzed API integrations to anticipate how a change in one part of the flow would affect the BFF.',
     ],
   },
   {
     company: 'CI&T',
     role: 'Junior Software Engineer',
     period: 'Feb 2021 - Jun 2021',
-    description: 'Leading development of scalable microservices architecture and mentoring junior developers.',
+    description: 'Angular web development, working alongside Java and Spring Boot backend services.',
     achievements: [
-      'Design, write, read, test, and correct code for new software.',
-      'Evaluate simple interrelationships between programs, such as whether a contemplated change in one part of a program would cause unwanted results in a related part.',
-      'Write, modify, integrate and test software code for Internet and mobile applications.',
+      'Developed features and complete user flows with guidance from senior developers.',
+      'Built and maintained web interfaces with Material UI.',
+      'Debugged and troubleshot production issues.',
     ],
   },
   {
     company: 'CI&T',
     role: 'Software Engineer Intern',
     period: 'Feb 2020 - Feb 2021',
-    description: 'Leading development of scalable microservices architecture and mentoring junior developers.',
+    description: 'Internship across backend and frontend development with Java, Spring Boot and Angular.',
     achievements: [
-      'Learn best practices of coding, testing and architecture to produce software.',
-      'Participate in different meetings and rituals of Agile.',
-      'Study technologies from the client’s stack on provided study platforms.',
+      'Wrote and maintained automated tests with JUnit, Mockito, Groovy and Jest.',
+      'Investigated production issues in Graylog with senior developers to find and fix bugs.',
+      'Learned software development practices, testing and agile routines on a production system.',
     ],
   },
 ];
@@ -62,16 +68,21 @@ const education = [
     institution: 'Centro Universitário UniMetrocamp',
     degree: 'Bachelor in Computer Science',
     period: '2021 - 2024',
-    details: 'Grade: 8.35/10',
+    details: 'Presented research on facial recognition for school attendance. Grade: 8.35/10.',
   },
   {
     institution: 'Colégio Técnico de Campinas - Unicamp',
-    degree: "Technician in System's Development",
+    degree: 'Technical Degree in Systems Development',
     period: '2018 - 2021',
   }
 ];
 
 const certifications = [
+  {
+    name: 'Claude Certified Developer - Foundations',
+    issuer: 'Anthropic',
+    date: 'Nov 2026',
+  },
   {
     name: 'Google Project Management Professional Certificate (PT)',
     issuer: 'Coursera',
@@ -109,14 +120,14 @@ const certifications = [
           Hi, I'm Wagner Caetano
         </h1>
         <p class="text-xl md:text-2xl text-secondary-300 mb-8 max-w-2xl mx-auto text-balance">
-          Senior Software Engineer with a passion for designing and developing innovative software solutions.
+          Senior Software Engineer focused on Java backends, high-traffic systems and performance.
         </p>
         <div class="flex flex-wrap justify-center gap-4">
           <a href="#contact" class="btn btn-primary text-lg px-8 py-3">
             Get in Touch
           </a>
-          <a href="#experience" class="btn btn-secondary text-lg px-8 py-3">
-            View Experience
+          <a href={withBase('/projects')} class="btn btn-secondary text-lg px-8 py-3">
+            View Projects
           </a>
         </div>
       </div>
@@ -129,16 +140,14 @@ const certifications = [
       <div class="max-w-3xl mx-auto panel p-8 md:p-10">
         <h2 class="section-title text-center">About Me</h2>
         <div class="prose prose-lg max-w-none text-secondary-300">
-          <p>
-            I'm a Senior Software Engineer with over 6 years of experience in building robust, scalable applications. As a student and worker, I’ve gained extensive knowledge and expertise in both frontend and backend development.
+          <p class="mb-6">
+            I'm a Senior Software Engineer at CI&T, where I've worked since 2020, growing from intern to senior. I specialize in backend development with Java, Spring Boot and WebFlux, building high-traffic BFFs and microservices.
           </p>
-          <br>
-          <p>
-            Throughout my career, I've had the opportunity to work with diverse teams and tackle complex technical challenges. I believe in writing clean, maintainable code and continuously learning new technologies to stay at the forefront of software development.
+          <p class="mb-6">
+            What I enjoy most is performance: low-latency systems, JVM and garbage collector tuning, and finding out from logs and metrics what an application is really doing in production. I started out across the stack with Angular and Java, so I'm comfortable following a feature from the interface to the infrastructure.
           </p>
-          <br>
           <p>
-            When I'm not coding, you'll find me writing technical blog posts, contributing to open-source projects, or exploring new technologies. I'm passionate about sharing knowledge and helping others grow in their software development journey.
+            I hold a bachelor's degree in Computer Science, speak Portuguese and English, and keep learning in public: this site is where I share <a href={withBase('/projects')}>my projects and studies</a> and <a href={withBase('/blog')}>write about them</a>.
           </p>
         </div>
       </div>

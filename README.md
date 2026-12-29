@@ -5,6 +5,7 @@ A fast, SEO-optimized portfolio and blog website built with Astro and Tailwind C
 ## Features
 
 - **About Sections**: Introduction, Skills, Work Experience, Education/Certifications, Contact
+- **Projects Page**: Public GitHub repositories, grouped by `project-` and `study-` prefix, refreshed daily
 - **Blog System**: Markdown-based blog posts with syntax highlighting
 - **Fast & SEO-Optimized**: Static site generation with meta tags, Open Graph, and structured data
 - **Responsive Design**: Mobile-first approach with Tailwind CSS
@@ -127,7 +128,7 @@ title: 'Your Post Title'
 description: 'A brief description of your post'
 date: 2024-01-15
 tags: ['tag1', 'tag2']
-githubRepo: 'https://github.com/yourusername/repo'  # Optional
+repo: 'study-java-bff-jvm-tuning'  # Optional, a public repository name
 coverImage: '/images/cover.jpg'  # Optional
 published: true
 ---
@@ -140,6 +141,15 @@ Your blog content in Markdown...
 console.log('Hello, World!');
 ```
 ```
+
+### Projects Page
+
+`/projects/` lists public repositories from the GitHub API at build time (`src/lib/github.ts`). It never
+requests private ones. The deploy workflow also runs daily, so new repositories appear without a push.
+
+- `src/config/projects.ts` holds the account name, sections, hidden repositories and text overrides
+- Set `repo` in a post's frontmatter to link both ways; posts and repositories without a match are fine
+- Forks are listed only when they follow the `project-` / `study-` naming
 
 ### Styling
 
@@ -215,7 +225,7 @@ Submitting the sitemap matters here: crawlers only read `robots.txt` at the root
 | `date` | Date | Yes | Publication date |
 | `updatedDate` | Date | No | Last meaningful update (feeds `dateModified` and sitemap `lastmod`) |
 | `tags` | string[] | No | Post tags |
-| `githubRepo` | string | No | GitHub repository URL |
+| `repo` | string | No | Name of a public repository to link with the post |
 | `coverImage` | string | No | Cover image path |
 | `published` | boolean | No | Whether to publish (default: true) |
 
