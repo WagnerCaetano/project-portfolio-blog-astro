@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import BlogCard from '../../components/BlogCard.astro';
 import { getCollection } from 'astro:content';
+import { getPostRepo } from '../../lib/github';
 
 const allPosts = await getCollection('blog');
 const publishedPosts = allPosts
@@ -32,14 +33,14 @@ const publishedPosts = allPosts
     <div class="container">
       {publishedPosts.length > 0 ? (
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {publishedPosts.map((post) => (
+          {publishedPosts.map(async (post) => (
             <BlogCard
               title={post.data.title}
               description={post.data.description}
               date={post.data.date}
               slug={post.id}
               tags={post.data.tags}
-              githubRepo={post.data.githubRepo}
+              githubRepo={(await getPostRepo(post.data.repo))?.url}
               coverImage={post.data.coverImage}
             />
           ))}

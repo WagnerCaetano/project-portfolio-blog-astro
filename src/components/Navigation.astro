@@ -4,9 +4,11 @@ import { withBase } from '../config/site';
 const currentPath = Astro.url.pathname;
 const homeHref = withBase('/');
 const blogHref = withBase('/blog');
+const projectsHref = withBase('/projects');
 const contactHref = withBase('/#contact');
 const isHome = currentPath === homeHref;
 const isBlog = currentPath.startsWith(blogHref);
+const isProjects = currentPath === projectsHref;
 ---
 
 <nav aria-label="Main" class="sticky top-0 z-50 border-b border-white/10 bg-dark-bg/70 backdrop-blur-xl">
@@ -27,6 +29,17 @@ const isBlog = currentPath.startsWith(blogHref);
           }`}
         >
           About
+        </a>
+        <a
+          href={projectsHref}
+          aria-current={isProjects ? 'page' : undefined}
+          class={`font-medium transition-colors ${
+            isProjects
+              ? 'text-primary-300'
+              : 'text-secondary-300 hover:text-primary-200'
+          }`}
+        >
+          Projects
         </a>
         <a
           href={blogHref}
@@ -76,6 +89,17 @@ const isBlog = currentPath.startsWith(blogHref);
           }`}
         >
           About
+        </a>
+        <a
+          href={projectsHref}
+          aria-current={isProjects ? 'page' : undefined}
+          class={`font-medium transition-colors ${
+            isProjects
+              ? 'text-primary-300'
+              : 'text-secondary-300 hover:text-primary-200'
+          }`}
+        >
+          Projects
         </a>
         <a
           href={blogHref}

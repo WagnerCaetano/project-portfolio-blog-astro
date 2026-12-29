@@ -10,7 +10,8 @@ const blog = defineCollection({
     date: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
     tags: z.array(z.string()).default([]),
-    githubRepo: z.string().optional(),
+    /** Name of one of my public GitHub repositories, e.g. `study-java-bff-jvm-tuning` */
+    repo: z.string().optional(),
     coverImage: z.string().optional(),
     published: z.boolean().default(true),
   }),
