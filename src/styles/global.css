@@ -1,6 +1,72 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss" source("..");
+
+/* `.container` is defined below; keep Tailwind's breakpoint-stepped utility out of the build. */
+@source not inline("container");
+
+@theme {
+  --color-primary-50: #eef3f8;
+  --color-primary-100: #d5e0eb;
+  --color-primary-200: #b0c4d6;
+  --color-primary-300: #89a6bd;
+  --color-primary-400: #6b8cae;
+  --color-primary-500: #527598;
+  --color-primary-600: #425f7d;
+  --color-primary-700: #364c64;
+  --color-primary-800: #2e4054;
+  --color-primary-900: #283646;
+
+  --color-secondary-50: #e8edf4;
+  --color-secondary-100: #cfd8e6;
+  --color-secondary-200: #a8b6ca;
+  --color-secondary-300: #7f91ab;
+  --color-secondary-400: #5f738f;
+  --color-secondary-500: #4a5c75;
+  --color-secondary-600: #3a4a60;
+  --color-secondary-700: #2e3b4d;
+  --color-secondary-800: #1f2a3a;
+  --color-secondary-900: #141c28;
+
+  --color-light-bg: #141c28;
+  --color-light-surface: #1a2433;
+  --color-light-text: #d7dee8;
+  --color-light-footer: #0d131c;
+
+  --color-dark-bg: #0b1220;
+  --color-dark-surface: #121a2b;
+  --color-dark-text: #d7dee8;
+  --color-dark-footer: #080e18;
+
+  --font-sans: "Sora Variable", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --shadow-panel: 0 12px 40px rgba(0, 0, 0, 0.35);
+
+  --animate-fade-up: fade-up 0.7s ease-out both;
+  --animate-float: float 5s ease-in-out infinite;
+
+  @keyframes fade-up {
+    0% {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
   html {
@@ -46,16 +112,18 @@
     @apply px-3 py-1 text-sm rounded-md border border-primary-700/50 bg-primary-900/40 text-primary-200;
   }
 
-  .btn {
-    @apply inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-dark-bg transition-all duration-200;
+  .btn,
+  .btn-primary,
+  .btn-secondary {
+    @apply inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-offset-dark-bg transition-all duration-200;
   }
 
   .btn-primary {
-    @apply btn bg-primary-500 text-white hover:bg-primary-400 focus:ring-primary-400;
+    @apply bg-primary-500 text-white hover:bg-primary-400 focus:ring-primary-400;
   }
 
   .btn-secondary {
-    @apply btn border border-white/15 bg-white/5 text-secondary-100 hover:bg-white/10 focus:ring-primary-500;
+    @apply border-white/15 bg-white/5 text-secondary-100 hover:bg-white/10 focus:ring-primary-500;
   }
 
   .prose a {
@@ -67,7 +135,7 @@
   }
 
   .prose code {
-    @apply bg-secondary-800 text-secondary-100 px-1.5 py-0.5 rounded text-sm font-mono;
+    @apply bg-secondary-800 text-secondary-100 px-1.5 py-0.5 rounded-sm text-sm font-mono;
   }
 
   .prose pre code {
@@ -116,10 +184,6 @@
 }
 
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-
   @media (prefers-reduced-motion: reduce) {
     .animate-fade-up,
     .animate-float {

@@ -6,8 +6,8 @@ This is a personal portfolio and blog website built with Astro and Tailwind CSS,
 
 ## Technology Stack
 
-- **Framework**: Astro 5.x (static site generator)
-- **Styling**: Tailwind CSS (utility-first CSS framework)
+- **Framework**: Astro 7.x (static site generator; needs Node.js 22.23.4 or higher)
+- **Styling**: Tailwind CSS 4.x via `@tailwindcss/vite` (utility-first CSS framework)
 - **Content**: Markdown files for blog posts via Astro Content Collections
 - **Deployment**: GitHub Pages (free static hosting)
 - **Build Tool**: Vite (bundled with Astro)
@@ -37,13 +37,12 @@ portfolio-blog-astro/
 │   │       ├── index.astro     # Blog listing page
 │   │       └── [slug].astro    # Individual blog post page
 │   ├── content/                # Content collections
-│   │   ├── config.ts           # Content collection schema definitions
 │   │   └── blog/               # Markdown blog posts
+│   ├── content.config.ts       # Content collection loader and schema definitions
 │   └── styles/                 # Global styles
-│       └── global.css          # Tailwind directives and custom CSS
+│       └── global.css          # Tailwind theme (`@theme`) and custom CSS
 ├── agents.md                   # This file - project context for AI agents
 ├── astro.config.mjs            # Astro configuration
-├── tailwind.config.mjs         # Tailwind CSS configuration
 ├── tsconfig.json               # TypeScript configuration
 ├── package.json                # Dependencies and scripts
 └── README.md                  # Project documentation
@@ -158,12 +157,13 @@ portfolio-blog-astro/
 ## Styling
 
 ### Tailwind CSS Configuration
+- CSS-first: the theme lives in the `@theme` block of `src/styles/global.css`; there is no `tailwind.config.mjs`
 - Custom color palette (primary blue, secondary gray)
 - Custom font families (system-ui for sans, monospace for code)
 - Responsive breakpoints: 640px, 768px, 1024px, 1280px
 
 ### Global CSS
-- Tailwind directives
+- Tailwind import, theme and source scanning (`src/` only)
 - Custom component classes
 - Utility classes for common patterns
 - Smooth scrolling behavior
@@ -217,7 +217,7 @@ Update the following files with your information:
 4. Set `published: false` for drafts
 
 ### Styling
-- Modify `tailwind.config.mjs` for color scheme
+- Modify the `@theme` block in `src/styles/global.css` for color scheme
 - Update `src/styles/global.css` for custom CSS
 - Use Tailwind utility classes in components
 
@@ -230,7 +230,7 @@ Update the following files with your information:
 
 ```bash
 # Install dependencies
-npm install --legacy-peer-deps
+npm install
 
 # Start development server
 npm run dev
@@ -243,9 +243,6 @@ npm run preview
 ```
 
 ## Important Notes
-
-### Legacy Peer Deps
-The project uses `--legacy-peer-deps` flag for npm install due to peer dependency conflicts between some packages. Always use this flag when installing dependencies.
 
 ### TypeScript
 The project uses TypeScript with relaxed configuration to avoid strict type checking issues. You can enable stricter checking as needed.

@@ -101,7 +101,7 @@ const certifications = [
     <div class="container">
       <div class="max-w-4xl mx-auto text-center animate-fade-up">
         <div class="mb-8">
-          <div class="w-32 h-32 mx-auto rounded-2xl rotate-3 border border-white/15 bg-gradient-to-br from-primary-500/80 to-secondary-800 flex items-center justify-center text-white text-4xl font-bold shadow-panel animate-float">
+          <div class="w-32 h-32 mx-auto rounded-2xl motion-reduce:rotate-3 border border-white/15 bg-linear-to-br/srgb from-primary-500/80 to-secondary-800 flex items-center justify-center text-white text-4xl font-bold shadow-panel animate-float">
             WC
           </div>
         </div>
@@ -217,7 +217,7 @@ const certifications = [
       <div class="max-w-3xl mx-auto space-y-8">
         {workExperience.map((job) => (
           <div class="relative pl-8 border-l border-primary-700/60 pb-8 last:pb-0">
-            <div class="absolute -left-1.5 top-0 w-3 h-3 rounded-sm rotate-45 bg-primary-400"></div>
+            <div class="absolute -left-1.5 top-0 w-3 h-3 rounded-xs rotate-45 bg-primary-400"></div>
             <div class="panel p-6">
               <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
                 <h3 class="text-xl font-semibold text-secondary-50">{job.role}</h3>
@@ -228,7 +228,7 @@ const certifications = [
               <ul class="space-y-2">
                 {job.achievements.map((achievement) => (
                   <li class="flex items-start gap-2 text-secondary-300">
-                    <svg class="w-5 h-5 text-primary-300 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg class="w-5 h-5 text-primary-300 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                     </svg>
                     {achievement}

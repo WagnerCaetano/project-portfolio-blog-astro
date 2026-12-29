@@ -14,8 +14,8 @@ A fast, SEO-optimized portfolio and blog website built with Astro and Tailwind C
 
 ## Tech Stack
 
-- **Framework**: [Astro 5.x](https://astro.build/)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
+- **Framework**: [Astro 7.x](https://astro.build/)
+- **Styling**: [Tailwind CSS 4.x](https://tailwindcss.com/) via `@tailwindcss/vite`
 - **Content**: Markdown with GitHub Flavored Markdown
 - **Deployment**: GitHub Pages
 - **Code Highlighting**: Shiki (built into Astro)
@@ -24,7 +24,7 @@ A fast, SEO-optimized portfolio and blog website built with Astro and Tailwind C
 
 ### Prerequisites
 
-- Node.js 22.12.0 or higher
+- Node.js 22.23.4 or higher
 - npm or yarn package manager
 
 ### Installation
@@ -34,8 +34,8 @@ A fast, SEO-optimized portfolio and blog website built with Astro and Tailwind C
 git clone https://github.com/WagnerCaetano/project-portfolio-blog-astro.git
 cd project-portfolio-blog-astro
 
-# Install dependencies (use --legacy-peer-deps)
-npm install --legacy-peer-deps
+# Install dependencies
+npm install
 
 # Start development server
 npm run dev
@@ -82,13 +82,12 @@ portfolio-blog-astro/
 │   │       ├── index.astro     # Blog listing
 │   │       └── [slug].astro    # Individual post
 │   ├── content/
-│   │   ├── config.ts           # Content collection schema
 │   │   └── blog/               # Markdown blog posts
+│   ├── content.config.ts       # Content collection loader and schema
 │   └── styles/
-│       └── global.css          # Global styles
+│       └── global.css          # Tailwind theme and global styles
 ├── agents.md                   # AI agent context
 ├── astro.config.mjs            # Astro configuration
-├── tailwind.config.mjs         # Tailwind configuration
 ├── package.json
 └── README.md
 ```
@@ -143,7 +142,7 @@ console.log('Hello, World!');
 
 ### Styling
 
-- **Tailwind Configuration**: Edit `tailwind.config.mjs` to customize colors, fonts, and breakpoints
+- **Tailwind Theme**: Edit the `@theme` block in `src/styles/global.css` to customize colors, fonts, and breakpoints
 - **Custom CSS**: Add custom styles in `src/styles/global.css`
 - **Component Styles**: Use Tailwind utility classes directly in components
 

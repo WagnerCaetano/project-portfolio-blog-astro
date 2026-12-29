@@ -18,7 +18,7 @@ export async function GET({ site }: APIContext) {
       description: post.data.description,
       pubDate: post.data.date,
       categories: post.data.tags,
-      link: absoluteURL(`/blog/${post.slug}`, site),
+      link: absoluteURL(`/blog/${post.id}`, site),
     })),
   });
 }

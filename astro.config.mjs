@@ -1,9 +1,8 @@
 // @ts-check
 import { readFileSync, readdirSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
-import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
-import rehypeSlug from 'rehype-slug';
+import tailwindcss from '@tailwindcss/vite';
 
 /** Post slug -> last meaningful change, taken from frontmatter (`updatedDate`, else `date`). */
 const postsDir = new URL('./src/content/blog/', import.meta.url);
@@ -25,7 +24,6 @@ export default defineConfig({
   // GitHub Pages serves directory URLs with a trailing slash and 301s the rest.
   trailingSlash: 'always',
   integrations: [
-    tailwind(),
     sitemap({
       serialize(item) {
         const slug = item.url.match(/\/blog\/([^/]+)\/$/)?.[1];
@@ -34,6 +32,9 @@ export default defineConfig({
       },
     }),
   ],
+  vite: {
+    plugins: [tailwindcss()],
+  },
   output: 'static',
   compressHTML: true,
   build: {
@@ -41,7 +42,6 @@ export default defineConfig({
     assets: 'assets',
   },
   markdown: {
-    rehypePlugins: [rehypeSlug],
     shikiConfig: {
       theme: 'github-dark',
     },

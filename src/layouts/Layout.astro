@@ -66,7 +66,7 @@ const fullTitle = title === SITE.title ? title : `${title} | ${SITE.name}`;
     {geometricWeb && <GeometricWeb />}
     <div class="relative z-10 flex min-h-screen flex-col">
       <Navigation />
-      <main id="main" tabindex="-1" class="flex-grow focus:outline-none">
+      <main id="main" tabindex="-1" class="grow focus:outline-hidden">
         <slot />
       </main>
       <Footer />
