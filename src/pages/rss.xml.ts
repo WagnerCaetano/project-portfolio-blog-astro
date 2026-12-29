@@ -1,12 +1,10 @@
 import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
-import { getCollection } from 'astro:content';
 import { SITE, absoluteURL } from '../config/site';
+import { getPosts } from '../lib/posts';
 
 export async function GET({ site }: APIContext) {
-  const posts = (await getCollection('blog', ({ data }) => data.published)).sort(
-    (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
-  );
+  const posts = await getPosts();
 
   return rss({
     title: `${SITE.name} - Blog`,

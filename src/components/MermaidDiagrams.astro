@@ -1,0 +1,65 @@
+---
+// Turns ```mermaid code blocks into diagrams. Mermaid is large, so it is downloaded only by
+// pages that contain a diagram. Until then, or if a diagram is invalid, its source stays visible.
+---
+
+<script>
+  const blocks = document.querySelectorAll<HTMLElement>('pre > code.language-mermaid');
+
+  async function renderDiagrams() {
+    const [{ default: mermaid }] = await Promise.all([
+      import('mermaid'),
+      // Labels are measured while drawing, so the font has to be there first.
+      document.fonts.load('16px "Sora Variable"'),
+    ]);
+
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      suppressErrorRendering: true,
+      theme: 'base',
+      fontFamily: '"Sora Variable", sans-serif',
+      themeVariables: {
+        darkMode: true,
+        background: '#121a2b',
+        primaryColor: '#283646',
+        primaryTextColor: '#e8edf4',
+        primaryBorderColor: '#6b8cae',
+        secondaryColor: '#1f2a3a',
+        tertiaryColor: '#141c28',
+        lineColor: '#89a6bd',
+        textColor: '#d7dee8',
+        noteBkgColor: '#364c64',
+        noteTextColor: '#e8edf4',
+        noteBorderColor: '#6b8cae',
+        pie1: '#527598',
+        pie2: '#4f8a83',
+        pie3: '#8a6f9e',
+        pie4: '#a07d55',
+        pie5: '#6b8cae',
+        pie6: '#5f738f',
+        pieOpacity: '1',
+        pieStrokeColor: '#121a2b',
+        pieOuterStrokeColor: '#121a2b',
+      },
+    });
+
+    for (const [index, code] of [...blocks].entries()) {
+      try {
+        const { svg, bindFunctions } = await mermaid.render(`mermaid-${index}`, code.textContent ?? '');
+        const figure = document.createElement('figure');
+        figure.className = 'mermaid-diagram';
+        figure.innerHTML = svg;
+        // Wide diagrams scroll sideways on small screens instead of shrinking until unreadable.
+        const drawing = figure.querySelector('svg')!;
+        drawing.style.minWidth = `${Math.round(drawing.viewBox.baseVal.width * 0.65)}px`;
+        code.parentElement!.replaceWith(figure);
+        bindFunctions?.(figure);
+      } catch (error) {
+        console.error(`Mermaid diagram ${index + 1} could not be rendered:`, error);
+      }
+    }
+  }
+
+  if (blocks.length > 0) void renderDiagrams();
+</script>

@@ -1,12 +1,12 @@
 ---
-import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { REPO_GROUPS } from '../config/projects';
 import { getRepos } from '../lib/github';
+import { getPosts } from '../lib/posts';
 
 const repos = await getRepos();
-const posts = await getCollection('blog', ({ data }) => data.published);
+const posts = await getPosts();
 const postsFor = (repoName: string) =>
   posts
     .filter((post) => post.data.repo === repoName)

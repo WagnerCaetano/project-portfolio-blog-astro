@@ -141,6 +141,14 @@ console.log('Hello, World!');
 ```
 ```
 
+**Drafts:** posts with `published: false` appear in `npm run dev` (marked "Draft") and never in a build.
+Files named `src/content/blog/local-*` are also ignored by Git, for drafts that should stay on one computer.
+
+**Diagrams:** a code block with the language `mermaid` is drawn as a diagram in the browser. The Mermaid
+library is downloaded only by posts that contain one.
+
+**Images:** put them next to the post and link them with a relative path (`./my-image.png`).
+
 ### Projects Page
 
 `/projects/` lists public repositories from the GitHub API at build time (`src/lib/github.ts`). It never
@@ -210,6 +218,7 @@ Submitting the sitemap matters here: crawlers only read `robots.txt` at the root
 - **Markdown**: Standard Markdown syntax
 - **GitHub Flavored Markdown**: Tables, task lists, strikethrough
 - **Code Blocks**: Syntax highlighting for multiple languages
+- **Diagrams**: Mermaid code blocks
 - **Images**: Include images in your posts
 - **Links**: Internal and external links
 - **GitHub Repo Links**: Optional link to related repository

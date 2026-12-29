@@ -1,19 +1,17 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import BlogCard from '../../components/BlogCard.astro';
-import { getCollection } from 'astro:content';
+import { getPosts } from '../../lib/posts';
 import { getPostRepo } from '../../lib/github';
 
-const allPosts = await getCollection('blog');
-const publishedPosts = allPosts
-  .filter(post => post.data.published)
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const posts = await getPosts();
 ---
 
 <Layout
   title="Blog"
   description="Technical articles and tutorials about software development, programming, and technology."
   canonicalURL="/blog"
+  noindex={posts.length === 0}
   geometricWeb
 >
   <section class="py-16 md:py-24">
@@ -31,15 +29,15 @@ const publishedPosts = allPosts
 
   <section class="section pt-0">
     <div class="container">
-      {publishedPosts.length > 0 ? (
+      {posts.length > 0 ? (
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {publishedPosts.map(async (post) => (
+          {posts.map(async (post) => (
             <BlogCard
               title={post.data.title}
               description={post.data.description}
               date={post.data.date}
               slug={post.id}
-              tags={post.data.tags}
+              tags={post.data.published ? post.data.tags : ['Draft', ...post.data.tags]}
               githubRepo={(await getPostRepo(post.data.repo))?.url}
               coverImage={post.data.coverImage}
             />

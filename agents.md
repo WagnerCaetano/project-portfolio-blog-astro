@@ -145,6 +145,9 @@ portfolio-blog-astro/
 ### Blog Features
 - Markdown rendering with syntax highlighting
 - GitHub Flavored Markdown support (tables, task lists, etc.)
+- Mermaid diagrams from ```mermaid blocks, drawn client-side by `src/components/MermaidDiagrams.astro`
+- Always load posts through `getPosts()` in `src/lib/posts.ts`: drafts show in dev, never in a build
+- `src/content/blog/local-*` is Git-ignored for local-only drafts; the blog index is noindex while empty
 - Code blocks with syntax highlighting (Shiki, built into Astro)
 - Automatic heading IDs for anchor links
 - Responsive typography with prose styling

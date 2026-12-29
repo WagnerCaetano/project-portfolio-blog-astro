@@ -143,11 +143,12 @@
   }
 
   .prose table {
-    @apply my-6 w-full border-collapse border border-secondary-700;
+    /* Block, so a wide table scrolls instead of stretching the page. */
+    @apply my-6 block w-fit max-w-full overflow-x-auto border-collapse;
   }
 
   .prose th {
-    @apply bg-secondary-800 font-semibold px-4 py-2 text-left;
+    @apply bg-secondary-800 border border-secondary-700 font-semibold px-4 py-2 text-left;
   }
 
   .prose td {
@@ -158,16 +159,56 @@
     @apply my-6 pl-4 border-l-4 border-primary-500 bg-secondary-800/50 italic text-secondary-200 py-2 pr-4;
   }
 
+  .prose p {
+    @apply mb-4 last:mb-0;
+  }
+
   .prose ul, .prose ol {
-    @apply my-4 space-y-2;
+    @apply my-4 pl-6 space-y-2;
+  }
+
+  .prose ul {
+    @apply list-disc;
+  }
+
+  .prose ol {
+    @apply list-decimal;
   }
 
   .prose li {
-    @apply ml-4;
+    @apply marker:text-primary-400;
   }
 
-  .prose h1, .prose h2, .prose h3 {
-    @apply font-bold text-secondary-50;
+  .prose .contains-task-list {
+    @apply list-none pl-1;
+  }
+
+  .prose .task-list-item input {
+    @apply mr-2 accent-primary-400;
+  }
+
+  .prose img {
+    @apply my-6 h-auto max-w-full rounded-lg border border-secondary-700;
+  }
+
+  .prose hr {
+    @apply my-8 border-secondary-700;
+  }
+
+  .prose .footnotes {
+    @apply mt-10 border-t border-secondary-700 pt-4 text-base;
+  }
+
+  .prose .mermaid-diagram {
+    @apply my-6 overflow-x-auto rounded-lg border border-secondary-700 bg-dark-surface p-4;
+  }
+
+  .prose .mermaid-diagram svg {
+    @apply mx-auto h-auto;
+  }
+
+  .prose h1, .prose h2, .prose h3, .prose h4 {
+    @apply font-bold text-secondary-50 scroll-mt-24;
   }
 
   .prose h1 {
@@ -180,6 +221,10 @@
 
   .prose h3 {
     @apply text-xl mt-4 mb-2;
+  }
+
+  .prose h4 {
+    @apply mt-4 mb-2;
   }
 }
 

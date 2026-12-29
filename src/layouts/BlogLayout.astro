@@ -1,5 +1,6 @@
 ---
 import Layout from './Layout.astro';
+import MermaidDiagrams from '../components/MermaidDiagrams.astro';
 import { withBase } from '../config/site';
 
 interface Props {
@@ -123,4 +124,5 @@ const dateFormat = new Intl.DateTimeFormat('en-US', {
       </div>
     </div>
   </article>
+  <MermaidDiagrams />
 </Layout>
