@@ -10,7 +10,7 @@ const posts = await getCollection('blog', ({ data }) => data.published);
 const postsFor = (repoName: string) =>
   posts
     .filter((post) => post.data.repo === repoName)
-    .map((post) => ({ title: post.data.title, slug: post.slug }));
+    .map((post) => ({ title: post.data.title, slug: post.id }));
 
 const groups = REPO_GROUPS.map((group) => ({
   ...group,

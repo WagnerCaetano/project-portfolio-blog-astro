@@ -1,6 +1,6 @@
 ---
 import BlogLayout from '../../layouts/BlogLayout.astro';
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import { getPostRepo } from '../../lib/github';
 
 export async function getStaticPaths() {
@@ -8,13 +8,13 @@ export async function getStaticPaths() {
   return posts
     .filter(post => post.data.published)
     .map(post => ({
-      params: { slug: post.slug },
+      params: { slug: post.id },
       props: { post },
     }));
 }
 
 const { post } = Astro.props;
-const { Content } = await post.render();
+const { Content } = await render(post);
 const repo = await getPostRepo(post.data.repo);
 ---
 
@@ -22,7 +22,7 @@ const repo = await getPostRepo(post.data.repo);
   title={post.data.title}
   description={post.data.description}
   image={post.data.coverImage}
-  slug={post.slug}
+  slug={post.id}
   publishDate={post.data.date}
   updatedDate={post.data.updatedDate}
   tags={post.data.tags}
