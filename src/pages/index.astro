@@ -77,26 +77,44 @@ const education = [
   }
 ];
 
+const credlyURL = (id: string) => `https://www.credly.com/badges/${id}/public_url`;
+
 const certifications = [
   {
     name: 'Claude Certified Developer - Foundations',
     issuer: 'Anthropic',
-    date: 'Nov 2026',
-  },
-  {
-    name: 'Google Project Management Professional Certificate (PT)',
-    issuer: 'Coursera',
-    date: '2023',
+    date: 'Nov 2026 · Valid until Nov 2027',
+    url: credlyURL('dddefe95-49d0-44fe-aded-4e4036ee8e5f'),
   },
   {
     name: 'AWS Certified Cloud Practitioner',
     issuer: 'Amazon Web Services (AWS)',
-    date: '2022',
+    date: '2022, renewed Oct 2025 · Valid until Oct 2028',
+    url: credlyURL('27253e6f-4cde-485e-95ee-e42e87341f59'),
+  },
+  {
+    name: 'Google Project Management Professional Certificate (PT)',
+    issuer: 'Coursera',
+    date: 'Aug 2023',
+    url: credlyURL('f26229ba-744e-4209-b42c-b6ad8d9f04ae'),
   },
   {
     name: 'Voxy Proficiency Achievement Certificate - Low Advanced',
     issuer: 'Voxy',
     date: '2022',
+  },
+];
+
+const trainingBadges = [
+  {
+    name: 'AWS Cloud Quest: Cloud Practitioner',
+    date: 'Oct 2025',
+    url: credlyURL('bce97197-abc3-4d0c-8ab2-8d15a7ff8c61'),
+  },
+  {
+    name: 'AWS Partner: Generative AI Essentials',
+    date: 'Aug 2023',
+    url: credlyURL('717310d0-a191-4d1f-a346-354c41cfd9fd'),
   },
 ];
 ---
@@ -287,12 +305,25 @@ const certifications = [
           <div class="space-y-4">
             {certifications.map((cert) => (
               <div class="border-l border-primary-700/60 pl-4">
-                <h4 class="font-semibold text-secondary-50">{cert.name}</h4>
+                <h4 class="font-semibold text-secondary-50">
+                  {cert.url ? (
+                    <a href={cert.url} target="_blank" rel="noopener noreferrer" class="underline decoration-primary-700 underline-offset-4 hover:text-primary-300 hover:decoration-primary-300 transition-colors">{cert.name}</a>
+                  ) : cert.name}
+                </h4>
                 <p class="text-primary-300">{cert.issuer}</p>
                 <p class="text-sm text-secondary-400">{cert.date}</p>
               </div>
             ))}
           </div>
+          <h4 class="font-semibold text-secondary-50 mt-8 mb-3">Training badges</h4>
+          <ul class="space-y-2 text-secondary-300">
+            {trainingBadges.map((badge) => (
+              <li>
+                <a href={badge.url} target="_blank" rel="noopener noreferrer" class="underline decoration-primary-700 underline-offset-4 hover:text-primary-300 hover:decoration-primary-300 transition-colors">{badge.name}</a>
+                <span class="text-sm text-secondary-400"> · {badge.date}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </div>
