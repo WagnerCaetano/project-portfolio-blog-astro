@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { SITE } from '../config/site';
 
 // Placeholder data - customize as needed
 const skills = {
@@ -17,7 +18,7 @@ const workExperience = [
     description: 'Working for a major bank client, developing a BFF for a high-traffic marketing platform.',
     achievements: [
       'Migrate servlet java application to webflux reducing response time by 400ms.',
-      'Apply JVM tunning for a BFF to increase throughput and reduce latency.',
+      'Apply JVM tuning for a BFF to increase throughput and reduce latency.',
       'Help coordinate tasks and mentor junior developers, fostering a collaborative and high-performing team environment.',
     ],
   },
@@ -90,8 +91,8 @@ const certifications = [
 ---
 
 <Layout
-  title="Wagner Caetano - Senior Software Engineer"
-  description="Senior Software Engineer specializing in scalable backends, cloud architecture, and sharing practical engineering knowledge through technical writing."
+  title={SITE.title}
+  description={SITE.description}
   canonicalURL="/"
   geometricWeb
 >
@@ -261,7 +262,7 @@ const certifications = [
                 <h4 class="font-semibold text-secondary-50">{edu.degree}</h4>
                 <p class="text-primary-300">{edu.institution}</p>
                 <p class="text-sm text-secondary-400">{edu.period}</p>
-                <p class="text-sm text-secondary-300 mt-1">{edu.details}</p>
+                {edu.details && <p class="text-sm text-secondary-300 mt-1">{edu.details}</p>}
               </div>
             ))}
           </div>

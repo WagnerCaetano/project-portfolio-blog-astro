@@ -6,7 +6,7 @@ This is a personal portfolio and blog website built with Astro and Tailwind CSS,
 
 ## Technology Stack
 
-- **Framework**: Astro 6.x (static site generator)
+- **Framework**: Astro 5.x (static site generator)
 - **Styling**: Tailwind CSS (utility-first CSS framework)
 - **Content**: Markdown files for blog posts via Astro Content Collections
 - **Deployment**: GitHub Pages (free static hosting)
@@ -55,8 +55,9 @@ portfolio-blog-astro/
 - Handles all SEO meta tags
 - Open Graph tags for social sharing
 - Twitter Card tags
-- Structured data (JSON-LD) for Person schema
-- Canonical URLs
+- Structured data (JSON-LD): Person, WebSite, ProfilePage, BlogPosting, BreadcrumbList
+- Canonical URLs (always with a trailing slash; GitHub Pages 301s the slashless form)
+- Site-wide values and the `withBase()` / `absoluteURL()` helpers live in `src/config/site.ts`; use them for every internal link
 - No-index support for draft pages
 
 ### Navigation Component (`src/components/Navigation.astro`)
@@ -136,6 +137,7 @@ portfolio-blog-astro/
   - `title` (string, required)
   - `description` (string, required)
   - `date` (Date, required)
+  - `updatedDate` (Date, optional)
   - `tags` (array of strings, optional)
   - `githubRepo` (string, optional)
   - `coverImage` (string, optional)
@@ -144,7 +146,7 @@ portfolio-blog-astro/
 ### Blog Features
 - Markdown rendering with syntax highlighting
 - GitHub Flavored Markdown support (tables, task lists, etc.)
-- Code blocks with syntax highlighting (using rehype-pretty-code)
+- Code blocks with syntax highlighting (Shiki, built into Astro)
 - Automatic heading IDs for anchor links
 - Responsive typography with prose styling
 - No comments section (as requested)
@@ -179,12 +181,12 @@ portfolio-blog-astro/
 - Fast loading times (static generation)
 - Mobile-responsive design
 - Clean URLs
-- robots.txt (can be added)
-- Sitemap (can be added with @astrojs/sitemap)
+- Sitemap via @astrojs/sitemap, with `lastmod` from post frontmatter
+- RSS feed at `/rss.xml`
+- robots.txt exists but is ignored by crawlers on a project site (only the host root is read)
 
 ### Structured Data
-- JSON-LD for Person schema
-- BlogPosting schema (can be added)
+- Single JSON-LD `@graph` built in `src/components/SEO.astro`
 
 ## Deployment
 
@@ -203,7 +205,7 @@ portfolio-blog-astro/
 
 ### Personal Information
 Update the following files with your information:
-- `src/components/SEO.astro`: Update site URL, name, social links
+- `src/config/site.ts`: Update name, description, social links, Search Console token
 - `src/components/Footer.astro`: Update name, bio, social links
 - `src/pages/index.astro`: Update all about sections with your data
 - `src/components/Navigation.astro`: Update logo/name
@@ -243,18 +245,15 @@ npm run preview
 ## Important Notes
 
 ### Legacy Peer Deps
-The project uses `--legacy-peer-deps` flag for npm install due to Astro 6.x compatibility with some packages. Always use this flag when installing dependencies.
+The project uses `--legacy-peer-deps` flag for npm install due to peer dependency conflicts between some packages. Always use this flag when installing dependencies.
 
 ### TypeScript
-The project uses TypeScript with relaxed configuration to avoid strict type checking issues with Astro 6.x. You can enable stricter checking as needed.
+The project uses TypeScript with relaxed configuration to avoid strict type checking issues. You can enable stricter checking as needed.
 
 ### Image Optimization
 For production, consider using Astro's Image component for automatic image optimization. Currently, images are referenced directly in markdown.
 
 ### Future Enhancements
-- Add sitemap.xml generation
-- Add robots.txt
-- Implement RSS feed
 - Add dark mode toggle
 - Add search functionality
 - Add related posts section

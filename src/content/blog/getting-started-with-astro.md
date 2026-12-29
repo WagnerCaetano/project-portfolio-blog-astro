@@ -230,4 +230,4 @@ import SvelteCard from '../components/SvelteCard.svelte';
 
 Astro is an excellent choice for building fast, modern websites without sacrificing developer experience. Its zero-JS-by-default approach, combined with the flexibility to add interactivity when needed, makes it perfect for content-driven sites.
 
-Ready to build something amazing with Astro? Check out the [starter template](https://github.com/yourusername/astro-starter) and start your journey today!
+Ready to build something amazing with Astro? Run `npm create astro@latest` and start your journey today!

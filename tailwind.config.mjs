@@ -43,7 +43,7 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['"Sora"', 'ui-sans-serif', 'sans-serif'],
+        sans: ['"Sora Variable"', 'ui-sans-serif', 'sans-serif'],
         mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
       },
       boxShadow: {

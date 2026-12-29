@@ -158,6 +158,6 @@ module.exports = errorHandler;
 
 ## Conclusion
 
-This is just the beginning of building a production-ready API. You can extend it with database integration, authentication, caching, and much more. Check out the [GitHub repository](https://github.com/yourusername/nodejs-rest-api) for the complete code.
+This is just the beginning of building a production-ready API. You can extend it with database integration, authentication, caching, and much more.
 
 Happy coding!

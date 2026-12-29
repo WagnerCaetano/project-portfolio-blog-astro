@@ -327,6 +327,6 @@ Configure ESLint to catch TypeScript-specific issues:
 
 These best practices help maintain code quality and developer productivity in large-scale TypeScript applications. Remember that TypeScript is a tool to help you write better code, not just to satisfy the compiler.
 
-For more examples and patterns, check out the [GitHub repository](https://github.com/yourusername/typescript-patterns).
+For more detail, see the official [TypeScript Handbook](https://www.typescriptlang.org/docs/handbook/intro.html).
 
 Happy typing!

@@ -14,11 +14,11 @@ A fast, SEO-optimized portfolio and blog website built with Astro and Tailwind C
 
 ## Tech Stack
 
-- **Framework**: [Astro 6.x](https://astro.build/)
+- **Framework**: [Astro 5.x](https://astro.build/)
 - **Styling**: [Tailwind CSS](https://tailwindcss.com/)
 - **Content**: Markdown with GitHub Flavored Markdown
 - **Deployment**: GitHub Pages
-- **Code Highlighting**: rehype-pretty-code with Shiki
+- **Code Highlighting**: Shiki (built into Astro)
 
 ## Getting Started
 
@@ -31,10 +31,10 @@ A fast, SEO-optimized portfolio and blog website built with Astro and Tailwind C
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/portfolio-blog-astro.git
-cd portfolio-blog-astro
+git clone https://github.com/WagnerCaetano/project-portfolio-blog-astro.git
+cd project-portfolio-blog-astro
 
-# Install dependencies (use --legacy-peer-deps for Astro 6.x compatibility)
+# Install dependencies (use --legacy-peer-deps)
 npm install --legacy-peer-deps
 
 # Start development server
@@ -99,8 +99,8 @@ portfolio-blog-astro/
 
 Update the following files with your information:
 
-1. **SEO & Site Info** (`src/components/SEO.astro`)
-   - Update `siteURL`, `name`, and social links
+1. **SEO & Site Info** (`src/config/site.ts`)
+   - Update name, title, description, and social links
 
 2. **Navigation** (`src/components/Navigation.astro`)
    - Update logo/name in the navigation
@@ -152,6 +152,16 @@ console.log('Hello, World!');
 - Update the `site` URL in `astro.config.mjs` to match your repository
 - Customize meta descriptions in each page
 - Add structured data as needed in `src/components/SEO.astro`
+- Build internal links with `withBase()` from `src/config/site.ts`, so they carry the base path and trailing slash
+
+### Google Search Console
+
+1. Add a **URL prefix** property for `https://wagnercaetano.github.io/project-portfolio-blog-astro/`
+2. Choose the **HTML tag** method, copy its `content` value into `googleSiteVerification` in `src/config/site.ts`, push, then click Verify
+3. Submit `sitemap-index.xml` under Sitemaps
+
+Submitting the sitemap matters here: crawlers only read `robots.txt` at the root of a host, so the
+`robots.txt` of a GitHub Pages *project* site is ignored. It only takes effect on a custom domain.
 
 ## Deployment
 
@@ -163,9 +173,10 @@ console.log('Hello, World!');
 
 2. **Update Site URL**:
    - Edit `astro.config.mjs`
-   - Update `site` to your GitHub Pages URL:
+   - Update `site` (origin only) and `base` (repository name):
      ```js
-     site: 'https://yourusername.github.io/portfolio-blog-astro'
+     site: 'https://yourusername.github.io',
+     base: '/your-repository',
      ```
 
 3. **Deploy**:
@@ -202,6 +213,7 @@ console.log('Hello, World!');
 | `title` | string | Yes | Post title |
 | `description` | string | Yes | Post description for SEO |
 | `date` | Date | Yes | Publication date |
+| `updatedDate` | Date | No | Last meaningful update (feeds `dateModified` and sitemap `lastmod`) |
 | `tags` | string[] | No | Post tags |
 | `githubRepo` | string | No | GitHub repository URL |
 | `coverImage` | string | No | Cover image path |
@@ -214,7 +226,8 @@ The site includes comprehensive SEO features:
 - **Meta Tags**: Title, description, viewport
 - **Open Graph**: Social media sharing (Facebook, LinkedIn)
 - **Twitter Cards**: Twitter sharing
-- **Structured Data**: JSON-LD for Person schema
+- **Structured Data**: JSON-LD for Person, WebSite, ProfilePage, BlogPosting and BreadcrumbList
+- **Sitemap & RSS**: `sitemap-index.xml` with post `lastmod`, and `rss.xml`
 - **Canonical URLs**: Prevent duplicate content issues
 - **Semantic HTML**: Proper heading hierarchy and structure
 
@@ -239,7 +252,6 @@ The site includes comprehensive SEO features:
 Potential features to add:
 
 - [ ] Dark mode toggle
-- [ ] RSS feed generation
 - [ ] Search functionality
 - [ ] Related posts section
 - [ ] Reading time estimation

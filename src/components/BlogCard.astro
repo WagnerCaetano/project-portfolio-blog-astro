@@ -1,4 +1,6 @@
 ---
+import { withBase } from '../config/site';
+
 interface Props {
   title: string;
   description: string;
@@ -11,14 +13,12 @@ interface Props {
 
 const { title, description, date, slug, tags = [], githubRepo, coverImage } = Astro.props;
 
-const base = import.meta.env.BASE_URL.endsWith('/')
-  ? import.meta.env.BASE_URL
-  : `${import.meta.env.BASE_URL}/`;
-const postHref = `${base}blog/${slug}`;
+const postHref = withBase(`/blog/${slug}`);
 const formattedDate = new Intl.DateTimeFormat('en-US', {
   year: 'numeric',
   month: 'long',
   day: 'numeric',
+  timeZone: 'UTC',
 }).format(date);
 ---
 
@@ -26,7 +26,7 @@ const formattedDate = new Intl.DateTimeFormat('en-US', {
   {coverImage && (
     <div class="aspect-video overflow-hidden border-b border-white/10">
       <img
-        src={coverImage}
+        src={coverImage.startsWith('http') ? coverImage : withBase(coverImage)}
         alt={`Cover image for ${title}`}
         class="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
         loading="lazy"
@@ -58,6 +58,7 @@ const formattedDate = new Intl.DateTimeFormat('en-US', {
     <div class="flex items-center justify-between">
       <a
         href={postHref}
+        aria-label={`Read more: ${title}`}
         class="text-primary-300 font-medium hover:text-primary-200 transition-colors"
       >
         Read more →
@@ -69,7 +70,7 @@ const formattedDate = new Intl.DateTimeFormat('en-US', {
           target="_blank"
           rel="noopener noreferrer"
           class="flex items-center gap-2 text-sm text-secondary-400 hover:text-primary-300 transition-colors"
-          aria-label="View GitHub repository"
+          aria-label={`GitHub repository for ${title}`}
         >
           <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
             <path

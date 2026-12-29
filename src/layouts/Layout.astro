@@ -1,5 +1,10 @@
 ---
+import '@fontsource-variable/sora';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
 import '../styles/global.css';
+import soraLatin from '@fontsource-variable/sora/files/sora-latin-wght-normal.woff2?url';
+import { SITE } from '../config/site';
 import SEO from '../components/SEO.astro';
 import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
@@ -10,9 +15,10 @@ interface Props {
   description: string;
   image?: string;
   ogType?: 'website' | 'article';
-  canonicalURL?: string;
+  canonicalURL: string;
   noindex?: boolean;
   publishDate?: Date;
+  updatedDate?: Date;
   tags?: string[];
   geometricWeb?: boolean;
 }
@@ -25,12 +31,12 @@ const {
   canonicalURL,
   noindex,
   publishDate,
+  updatedDate,
   tags,
   geometricWeb = false,
 } = Astro.props;
 
-const siteName = 'Wagner Caetano - Senior Software Engineer';
-const fullTitle = title === siteName ? title : `${title} | ${siteName}`;
+const fullTitle = title === SITE.title ? title : `${title} | ${SITE.name}`;
 ---
 
 <!doctype html>
@@ -45,20 +51,22 @@ const fullTitle = title === siteName ? title : `${title} | ${siteName}`;
       canonicalURL={canonicalURL}
       noindex={noindex}
       publishDate={publishDate}
+      updatedDate={updatedDate}
       tags={tags}
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Sora:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href={soraLatin} as="font" type="font/woff2" crossorigin />
   </head>
   <body class="min-h-screen flex flex-col relative">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] btn btn-primary"
+    >
+      Skip to content
+    </a>
     {geometricWeb && <GeometricWeb />}
     <div class="relative z-10 flex min-h-screen flex-col">
       <Navigation />
-      <main class="flex-grow">
+      <main id="main" tabindex="-1" class="flex-grow focus:outline-none">
         <slot />
       </main>
       <Footer />

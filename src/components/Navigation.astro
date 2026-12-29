@@ -1,17 +1,15 @@
 ---
-const base = import.meta.env.BASE_URL.endsWith('/')
-  ? import.meta.env.BASE_URL
-  : `${import.meta.env.BASE_URL}/`;
+import { withBase } from '../config/site';
+
 const currentPath = Astro.url.pathname;
-const homeHref = base;
-const blogHref = `${base}blog`;
-const contactHref = `${base}#contact`;
-const normalize = (path: string) => path.replace(/\/$/, '') || '/';
-const isHome = normalize(currentPath) === normalize(base);
-const isBlog = currentPath.includes('/blog');
+const homeHref = withBase('/');
+const blogHref = withBase('/blog');
+const contactHref = withBase('/#contact');
+const isHome = currentPath === homeHref;
+const isBlog = currentPath.startsWith(blogHref);
 ---
 
-<nav class="sticky top-0 z-50 border-b border-white/10 bg-dark-bg/70 backdrop-blur-xl">
+<nav aria-label="Main" class="sticky top-0 z-50 border-b border-white/10 bg-dark-bg/70 backdrop-blur-xl">
   <div class="container">
     <div class="flex items-center justify-between h-16">
       <a href={homeHref} class="text-xl font-semibold tracking-tight text-secondary-50 hover:text-primary-300 transition-colors">
@@ -21,6 +19,7 @@ const isBlog = currentPath.includes('/blog');
       <div class="hidden md:flex items-center space-x-8">
         <a
           href={homeHref}
+          aria-current={isHome ? 'page' : undefined}
           class={`font-medium transition-colors ${
             isHome
               ? 'text-primary-300'
@@ -31,6 +30,7 @@ const isBlog = currentPath.includes('/blog');
         </a>
         <a
           href={blogHref}
+          aria-current={currentPath === blogHref ? 'page' : undefined}
           class={`font-medium transition-colors ${
             isBlog
               ? 'text-primary-300'
@@ -49,8 +49,10 @@ const isBlog = currentPath.includes('/blog');
           id="mobile-menu-button"
           class="p-2 rounded-md text-secondary-300 hover:text-primary-200 hover:bg-white/5"
           aria-label="Toggle menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
         >
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg aria-hidden="true" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path
               stroke-linecap="round"
               stroke-linejoin="round"
@@ -66,6 +68,7 @@ const isBlog = currentPath.includes('/blog');
       <div class="flex flex-col space-y-3">
         <a
           href={homeHref}
+          aria-current={isHome ? 'page' : undefined}
           class={`font-medium transition-colors ${
             isHome
               ? 'text-primary-300'
@@ -76,6 +79,7 @@ const isBlog = currentPath.includes('/blog');
         </a>
         <a
           href={blogHref}
+          aria-current={currentPath === blogHref ? 'page' : undefined}
           class={`font-medium transition-colors ${
             isBlog
               ? 'text-primary-300'
@@ -96,14 +100,19 @@ const isBlog = currentPath.includes('/blog');
   const menuButton = document.getElementById('mobile-menu-button');
   const mobileMenu = document.getElementById('mobile-menu');
 
+  const setOpen = (open: boolean) => {
+    mobileMenu?.classList.toggle('hidden', !open);
+    menuButton?.setAttribute('aria-expanded', String(open));
+  };
+
   menuButton?.addEventListener('click', () => {
-    mobileMenu?.classList.toggle('hidden');
+    setOpen(menuButton.getAttribute('aria-expanded') !== 'true');
   });
 
   const mobileLinks = mobileMenu?.querySelectorAll('a');
   mobileLinks?.forEach((link) => {
     link.addEventListener('click', () => {
-      mobileMenu?.classList.add('hidden');
+      setOpen(false);
     });
   });
 </script>

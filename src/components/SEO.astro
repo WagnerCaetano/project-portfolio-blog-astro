@@ -1,4 +1,6 @@
 ---
+import { SITE, absoluteURL, withBase } from '../config/site';
+
 interface Props {
   title: string;
   /** Plain title for structured data (without site name suffix) */
@@ -7,132 +9,162 @@ interface Props {
   image?: string;
   ogType?: 'website' | 'article';
   /** Site-relative path without base prefix, e.g. `/blog/my-post` or `/` */
-  canonicalURL?: string;
+  canonicalURL: string;
   noindex?: boolean;
   publishDate?: Date;
+  updatedDate?: Date;
   tags?: string[];
 }
 
 const {
   title,
-  headline,
+  headline = title,
   description,
-  image = '/og-image.jpg',
+  image,
   ogType = 'website',
   canonicalURL,
   noindex = false,
   publishDate,
+  updatedDate,
   tags = [],
 } = Astro.props;
 
-const siteURL = (Astro.site?.href ?? 'https://wagnercaetano.github.io/project-portfolio-blog-astro').replace(/\/$/, '');
-const base = import.meta.env.BASE_URL.endsWith('/')
-  ? import.meta.env.BASE_URL
-  : `${import.meta.env.BASE_URL}/`;
-const basePath = base.replace(/\/$/, ''); // e.g. /project-portfolio-blog-astro
+const homeURL = absoluteURL('/', Astro.site);
+const blogURL = absoluteURL('/blog', Astro.site);
+const fullURL = absoluteURL(canonicalURL, Astro.site);
+const imageURL = absoluteURL(image ?? SITE.defaultImage, Astro.site);
+const imageAlt = image ? headline : SITE.defaultImageAlt;
+const isHome = fullURL === homeURL;
+const isArticle = ogType === 'article';
+const modifiedDate = updatedDate ?? publishDate;
 
-function toSiteAbsolute(pathWithoutBase: string): string {
-  const normalized = pathWithoutBase.replace(/\/$/, '') || '/';
-  if (normalized === '/') return siteURL;
-  return `${siteURL}${normalized.startsWith('/') ? normalized : `/${normalized}`}`;
-}
+const personId = `${homeURL}#person`;
+const websiteId = `${homeURL}#website`;
 
-// Explicit canonicals are site-relative (no base). Otherwise strip base from the current pathname.
-let pathForCanonical = canonicalURL;
-if (!pathForCanonical) {
-  const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
-  pathForCanonical = pathname.startsWith(basePath)
-    ? pathname.slice(basePath.length) || '/'
-    : pathname;
-}
-
-const fullURL = toSiteAbsolute(pathForCanonical);
-
-const fullImageURL = image.startsWith('http')
-  ? image
-  : `${siteURL}${image.startsWith('/') ? image : `/${image}`}`;
-
-const personSchema = {
-  '@context': 'https://schema.org',
+const person = {
   '@type': 'Person',
-  name: 'Wagner Caetano',
-  jobTitle: 'Senior Software Engineer',
-  url: siteURL,
-  sameAs: [
-    'https://github.com/WagnerCaetano',
-    'https://www.linkedin.com/in/wagner-caetano/',
-  ],
+  '@id': personId,
+  name: SITE.name,
+  jobTitle: SITE.jobTitle,
+  url: homeURL,
+  sameAs: SITE.sameAs,
 };
 
-const blogPostingSchema =
-  ogType === 'article'
-    ? {
-        '@context': 'https://schema.org',
-        '@type': 'BlogPosting',
-        headline: headline ?? title,
-        description,
-        image: fullImageURL,
-        url: fullURL,
-        datePublished: publishDate?.toISOString(),
-        author: {
-          '@type': 'Person',
-          name: 'Wagner Caetano',
-          url: siteURL,
-        },
-        publisher: {
-          '@type': 'Person',
-          name: 'Wagner Caetano',
-          url: siteURL,
-        },
-        ...(tags.length ? { keywords: tags.join(', ') } : {}),
-        mainEntityOfPage: {
-          '@type': 'WebPage',
-          '@id': fullURL,
-        },
-      }
-    : null;
+const graph: Record<string, unknown>[] = [
+  person,
+  {
+    '@type': 'WebSite',
+    '@id': websiteId,
+    name: SITE.name,
+    url: homeURL,
+    inLanguage: 'en',
+    publisher: { '@id': personId },
+  },
+];
+
+if (isHome) {
+  graph.push({
+    '@type': 'ProfilePage',
+    '@id': `${homeURL}#profile`,
+    url: homeURL,
+    name: title,
+    isPartOf: { '@id': websiteId },
+    mainEntity: { '@id': personId },
+  });
+}
+
+if (isArticle) {
+  graph.push(
+    {
+      '@type': 'BlogPosting',
+      '@id': `${fullURL}#article`,
+      headline,
+      description,
+      image: imageURL,
+      url: fullURL,
+      mainEntityOfPage: fullURL,
+      inLanguage: 'en',
+      datePublished: publishDate?.toISOString(),
+      dateModified: modifiedDate?.toISOString(),
+      author: { '@type': 'Person', '@id': personId, name: SITE.name, url: homeURL },
+      publisher: { '@id': personId },
+      isPartOf: { '@id': websiteId },
+      ...(tags.length ? { keywords: tags.join(', ') } : {}),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: homeURL },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: blogURL },
+        { '@type': 'ListItem', position: 3, name: headline },
+      ],
+    },
+  );
+}
+
+// Escape "<" so content can never close the script element early.
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(
+  /</g,
+  '\\u003c',
+);
 ---
 
-<!-- Basic Meta Tags -->
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>{title}</title>
-<link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
-<link rel="icon" href={`${base}favicon.ico`} />
-<link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
-<meta name="generator" content={Astro.generator} />
 <meta name="description" content={description} />
-<meta name="author" content="Wagner Caetano" />
-
-<!-- Open Graph / Facebook -->
-<meta property="og:type" content={ogType} />
-<meta property="og:site_name" content="Wagner Caetano" />
-<meta property="og:url" content={fullURL} />
-<meta property="og:title" content={title} />
-<meta property="og:description" content={description} />
-<meta property="og:image" content={fullImageURL} />
-{ogType === 'article' && publishDate && (
-  <meta property="article:published_time" content={publishDate.toISOString()} />
+<meta name="author" content={SITE.name} />
+<meta name="generator" content={Astro.generator} />
+<meta name="theme-color" content="#0b1220" />
+<meta
+  name="robots"
+  content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'}
+/>
+{SITE.googleSiteVerification && (
+  <meta name="google-site-verification" content={SITE.googleSiteVerification} />
 )}
-{ogType === 'article' && tags.map((tag) => (
-  <meta property="article:tag" content={tag} />
-))}
+{!noindex && <link rel="canonical" href={fullURL} />}
+
+<link rel="icon" href={withBase('/favicon.ico')} sizes="16x16 32x32 48x48" />
+<link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+<link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
+<link rel="sitemap" href={withBase('/sitemap-index.xml')} />
+<link
+  rel="alternate"
+  type="application/rss+xml"
+  title={`${SITE.name} - Blog`}
+  href={absoluteURL('/rss.xml', Astro.site)}
+/>
+
+<!-- Open Graph -->
+<meta property="og:type" content={ogType} />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:locale" content={SITE.locale} />
+<meta property="og:url" content={fullURL} />
+<meta property="og:title" content={headline} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={imageURL} />
+<meta property="og:image:alt" content={imageAlt} />
+{!image && (
+  <>
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+  </>
+)}
+{isArticle && (
+  <>
+    <meta property="article:author" content={homeURL} />
+    <meta property="article:published_time" content={publishDate?.toISOString()} />
+    <meta property="article:modified_time" content={modifiedDate?.toISOString()} />
+    {tags.map((tag) => <meta property="article:tag" content={tag} />)}
+  </>
+)}
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:url" content={fullURL} />
-<meta name="twitter:title" content={title} />
+<meta name="twitter:title" content={headline} />
 <meta name="twitter:description" content={description} />
-<meta name="twitter:image" content={fullImageURL} />
+<meta name="twitter:image" content={imageURL} />
+<meta name="twitter:image:alt" content={imageAlt} />
 
-<!-- Canonical URL -->
-<link rel="canonical" href={fullURL} />
-
-<!-- No Index (if needed) -->
-{noindex && <meta name="robots" content="noindex, nofollow" />}
-
-<!-- Structured Data -->
-<script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
-{blogPostingSchema && (
-  <script type="application/ld+json" set:html={JSON.stringify(blogPostingSchema)} />
-)}
+{!noindex && <script is:inline type="application/ld+json" set:html={jsonLd} />}

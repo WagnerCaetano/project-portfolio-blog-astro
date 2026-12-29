@@ -20,7 +20,9 @@ const { Content } = await post.render();
   title={post.data.title}
   description={post.data.description}
   image={post.data.coverImage}
+  slug={post.slug}
   publishDate={post.data.date}
+  updatedDate={post.data.updatedDate}
   tags={post.data.tags}
   githubRepo={post.data.githubRepo}
 >

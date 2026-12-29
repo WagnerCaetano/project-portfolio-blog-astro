@@ -1,11 +1,14 @@
 ---
 import Layout from './Layout.astro';
+import { withBase } from '../config/site';
 
 interface Props {
   title: string;
   description: string;
   image?: string;
+  slug: string;
   publishDate: Date;
+  updatedDate?: Date;
   tags?: string[];
   githubRepo?: string;
 }
@@ -14,19 +17,19 @@ const {
   title,
   description,
   image,
+  slug,
   publishDate,
+  updatedDate,
   tags = [],
   githubRepo,
 } = Astro.props;
 
-const base = import.meta.env.BASE_URL.endsWith('/')
-  ? import.meta.env.BASE_URL
-  : `${import.meta.env.BASE_URL}/`;
-const formattedDate = new Intl.DateTimeFormat('en-US', {
+const dateFormat = new Intl.DateTimeFormat('en-US', {
   year: 'numeric',
   month: 'long',
   day: 'numeric',
-}).format(publishDate);
+  timeZone: 'UTC',
+});
 ---
 
 <Layout
@@ -34,8 +37,9 @@ const formattedDate = new Intl.DateTimeFormat('en-US', {
   description={description}
   image={image}
   ogType="article"
-  canonicalURL={`/blog/${Astro.params.slug}`}
+  canonicalURL={`/blog/${slug}`}
   publishDate={publishDate}
+  updatedDate={updatedDate}
   tags={tags}
 >
   <article>
@@ -56,8 +60,14 @@ const formattedDate = new Intl.DateTimeFormat('en-US', {
 
           <div class="flex flex-wrap items-center gap-4 text-secondary-400">
             <time datetime={publishDate.toISOString()}>
-              {formattedDate}
+              {dateFormat.format(publishDate)}
             </time>
+
+            {updatedDate && (
+              <span>
+                Updated <time datetime={updatedDate.toISOString()}>{dateFormat.format(updatedDate)}</time>
+              </span>
+            )}
 
             {githubRepo && (
               <>
@@ -96,7 +106,7 @@ const formattedDate = new Intl.DateTimeFormat('en-US', {
       <div class="container">
         <div class="max-w-4xl mx-auto">
           <a
-            href={`${base}blog`}
+            href={withBase('/blog')}
             class="inline-flex items-center gap-2 text-primary-300 hover:text-primary-200 font-medium transition-colors"
           >
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
