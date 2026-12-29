@@ -20,9 +20,8 @@ const lastmodBySlug = new Map(
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://wagnercaetano.github.io',
-  base: '/project-portfolio-blog-astro',
-  // GitHub Pages serves directory URLs with a trailing slash and 301s the rest.
+  site: 'https://wagnercaetano.dev',
+  // Cloudflare serves directory URLs with a trailing slash and redirects the rest.
   trailingSlash: 'always',
   integrations: [
     sitemap({

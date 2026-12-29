@@ -9,7 +9,7 @@ This is a personal portfolio and blog website built with Astro and Tailwind CSS,
 - **Framework**: Astro 7.x (static site generator; needs Node.js 22.23.4 or higher)
 - **Styling**: Tailwind CSS 4.x via `@tailwindcss/vite` (utility-first CSS framework)
 - **Content**: Markdown files for blog posts via Astro Content Collections
-- **Deployment**: GitHub Pages (free static hosting)
+- **Deployment**: Cloudflare Workers static assets (free plan)
 - **Build Tool**: Vite (bundled with Astro)
 
 ## Project Structure
@@ -55,7 +55,7 @@ portfolio-blog-astro/
 - Open Graph tags for social sharing
 - Twitter Card tags
 - Structured data (JSON-LD): Person, WebSite, ProfilePage, BlogPosting, BreadcrumbList
-- Canonical URLs (always with a trailing slash; GitHub Pages 301s the slashless form)
+- Canonical URLs (always with a trailing slash; the host redirects the slashless form)
 - Site-wide values and the `withBase()` / `absoluteURL()` helpers live in `src/config/site.ts`; use them for every internal link
 - No-index support for draft pages
 
@@ -192,23 +192,19 @@ portfolio-blog-astro/
 - Clean URLs
 - Sitemap via @astrojs/sitemap, with `lastmod` from post frontmatter
 - RSS feed at `/rss.xml`
-- robots.txt exists but is ignored by crawlers on a project site (only the host root is read)
+- robots.txt points to the sitemap
 
 ### Structured Data
 - Single JSON-LD `@graph` built in `src/components/SEO.astro`
 
 ## Deployment
 
-### GitHub Pages
-- Automatic deployment via GitHub Actions
-- Workflow: `.github/workflows/deploy.yml`
-- Triggers on push to main branch
-- Builds static site and deploys to GitHub Pages
-
-### Deployment Settings Required
-1. Enable GitHub Pages in repository settings
-2. Set source to "GitHub Actions"
-3. Update `site` URL in `astro.config.mjs` to match your repository
+### Cloudflare Workers (static assets)
+- Live at https://wagnercaetano.dev; `wrangler.jsonc` defines the Worker and custom domains
+- `.github/workflows/deploy.yml` builds and runs `wrangler deploy` on push to main and daily
+- Needs the `CLOUDFLARE_API_TOKEN` secret and `CLOUDFLARE_ACCOUNT_ID` variable
+- GitHub Pages is not used
+- Never buy or enable a paid Cloudflare service without the owner's permission
 
 ## Customization Guide
 
@@ -231,7 +227,7 @@ Update the following files with your information:
 - Use Tailwind utility classes in components
 
 ### SEO
-- Update `site` URL in `astro.config.mjs`
+- Update `site` in `astro.config.mjs` and the routes in `wrangler.jsonc`
 - Customize meta descriptions
 - Add structured data as needed
 

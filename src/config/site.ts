@@ -21,8 +21,8 @@ export const SITE = {
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 /**
- * Site-relative path -> path including the GitHub Pages base.
- * Page URLs get a trailing slash: GitHub Pages 301-redirects the slashless form.
+ * Site-relative path -> path including the configured `base`, if any.
+ * Page URLs get a trailing slash: the host redirects the slashless form.
  */
 export function withBase(path = '/'): string {
   const [, pathname, suffix] = path.match(/^([^?#]*)(.*)$/)!;

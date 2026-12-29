@@ -9,7 +9,7 @@ A fast, SEO-optimized portfolio and blog website built with Astro and Tailwind C
 - **Blog System**: Markdown-based blog posts with syntax highlighting
 - **Fast & SEO-Optimized**: Static site generation with meta tags, Open Graph, and structured data
 - **Responsive Design**: Mobile-first approach with Tailwind CSS
-- **GitHub Pages Ready**: Automated deployment via GitHub Actions
+- **Cloudflare Hosting**: Automated deployment via GitHub Actions
 - **Type-Safe Content**: Astro Content Collections with schema validation
 - **No Backend Required**: All content managed through Markdown files
 
@@ -18,7 +18,7 @@ A fast, SEO-optimized portfolio and blog website built with Astro and Tailwind C
 - **Framework**: [Astro 7.x](https://astro.build/)
 - **Styling**: [Tailwind CSS 4.x](https://tailwindcss.com/) via `@tailwindcss/vite`
 - **Content**: Markdown with GitHub Flavored Markdown
-- **Deployment**: GitHub Pages
+- **Deployment**: Cloudflare Workers static assets
 - **Code Highlighting**: Shiki (built into Astro)
 
 ## Getting Started
@@ -173,43 +173,23 @@ requests private ones. The deploy workflow also runs daily, so new repositories 
 
 ### Google Search Console
 
-1. Add a **URL prefix** property for `https://wagnercaetano.github.io/project-portfolio-blog-astro/`
-2. Choose the **HTML tag** method, copy its `content` value into `googleSiteVerification` in `src/config/site.ts`, push, then click Verify
-3. Submit `sitemap-index.xml` under Sitemaps
-
-Submitting the sitemap matters here: crawlers only read `robots.txt` at the root of a host, so the
-`robots.txt` of a GitHub Pages *project* site is ignored. It only takes effect on a custom domain.
+1. Add a **Domain** property for `wagnercaetano.dev` and create the `TXT` record it shows in Cloudflare DNS
+2. Submit `sitemap-index.xml` under Sitemaps
 
 ## Deployment
 
-### GitHub Pages
+The site is a static Cloudflare Worker (assets only) served at <https://wagnercaetano.dev>.
+`wrangler.jsonc` holds the Worker name and custom domains, and `public/_headers` the cache headers.
 
-1. **Enable GitHub Pages**:
-   - Go to repository Settings → Pages
-   - Set Source to "GitHub Actions"
+`.github/workflows/deploy.yml` builds and runs `wrangler deploy` on every push to `main` and once a day.
+It needs two repository settings (Settings -> Secrets and variables -> Actions):
 
-2. **Update Site URL**:
-   - Edit `astro.config.mjs`
-   - Update `site` (origin only) and `base` (repository name):
-     ```js
-     site: 'https://yourusername.github.io',
-     base: '/your-repository',
-     ```
+| Name | Kind | Value |
+|------|------|-------|
+| `CLOUDFLARE_API_TOKEN` | Secret | Token from the **Edit Cloudflare Workers** template, limited to this account and zone |
+| `CLOUDFLARE_ACCOUNT_ID` | Variable | The Cloudflare account ID |
 
-3. **Deploy**:
-   - Push to main branch
-   - GitHub Actions will automatically build and deploy
-
-### Custom Domain (Optional)
-
-1. Add a `CNAME` file in `public/` directory with your domain:
-   ```
-   yourdomain.com
-   ```
-
-2. Configure DNS settings with your domain provider
-
-3. Update `site` URL in `astro.config.mjs`
+To deploy from your own computer: `npx wrangler login`, then `npm run build` and `npx wrangler deploy`.
 
 ## Blog Features
 
