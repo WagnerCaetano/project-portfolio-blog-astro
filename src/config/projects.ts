@@ -34,29 +34,15 @@ export const REPO_GROUPS = [
  * use this when the generated title reads badly or GitHub has no description.
  */
 export const REPO_OVERRIDES: Record<string, { title?: string; description?: string }> = {
-  'project-portfolio-blog-astro': {
-    title: 'Portfolio & Blog',
-    description: 'This website: portfolio, resume and blog built with Astro and Tailwind CSS.',
-  },
-  'project-recycler-bench-mod': {
-    description:
-      'A Minecraft mod that adds a bench to recycle tools and armor back into part of their crafting ingredients.',
-  },
+  'project-portfolio-blog-astro': { title: 'Portfolio & Blog' },
   'project-xp-ring-mod': { title: 'XP Ring Mod' },
   'project-yt-video-speed': { title: 'YouTube Video Speed' },
   'project-minepackloggd': { title: 'MinePackLoggd' },
-  'project-university-simple-website': { description: 'A college website built with Angular.' },
   'study-java-bff-configmap-hazelcast': { title: 'Java BFF: ConfigMap & Hazelcast' },
   'study-java-bff-jvm-tuning': { title: 'Java BFF: JVM Tuning' },
   'study-adb-mitmproxy': { title: 'ADB & mitmproxy' },
   'study-aws-certified-developer': { title: 'AWS Certified Developer' },
   'study-facial-recognition-aws': { title: 'Facial Recognition with AWS' },
   'study-lambda-step-function-AWS': { title: 'AWS Lambda & Step Functions' },
-  'study-technician-course': {
-    description: 'Coursework from my technical degree at Colégio Técnico de Campinas (Cotuca).',
-  },
-  'TCC-Curso-Tecnico-2019': {
-    title: 'Technical Course Final Project (2019)',
-    description: 'Final project of my technical degree in systems development.',
-  },
+  'TCC-Curso-Tecnico-2019': { title: 'Technical Course Final Project (2019)' },
 };
